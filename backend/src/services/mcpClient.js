@@ -11,8 +11,11 @@ async function connectMCP(token) {
         version: "1.0.0"
     });
 
+    const mcpUrl =
+        process.env.MCP_SERVER_URL || "http://localhost:3001/mcp";
+
     const transport = new StreamableHTTPClientTransport(
-        new URL("http://localhost:3001/mcp"),
+        new URL(mcpUrl),
         {
             requestInit: {
                 headers: {
